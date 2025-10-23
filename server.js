@@ -3,6 +3,13 @@ import { createHandler } from 'graphql-http/lib/use/express';
 import express from 'express';
 import { ruruHTML } from 'ruru/server';
 
+var driver = neo4j.driver(
+    'neo4j://localhost:7687',
+    neo4j.auth.basic('neo4j', 'password')
+)
+
+var session = driver.session({ defaultAccessMode: neo4j.session.READ })
+
 // Construct a schema, using GraphQL schema language
 const schema = buildSchema(`type Query { hello: String } `);
 
